@@ -19,7 +19,7 @@ def add_company():
         
         values[field] = field_data
 
-    new_company = Companies(values['company_name'])
+    new_company = Companies(company_name=values['company_name'])
 
     try:
         db.session.add(new_company)
@@ -28,7 +28,7 @@ def add_company():
         db.session.rollback()
         return jsonify({"message" : "unable to create company"}), 400
 
-    query = db.session.query(Companies).filter(Companies.company_name == values['company_name']).first()
+    query = db.session.query(Companies).filter(Companies.company_name == post_data.get('company_name')).first()
 
     company = {
         "company_id" : query.company_id,
@@ -53,6 +53,18 @@ def get_all_companies():
 
         return jsonify({"message" : "companies found", "results" : company_list}), 200
     
+def get_company_by_id(company_id):
+    query = db.session.query(Companies).filter(Companies.company_id == company_id).first()
+    if not query:
+        return jsonify({"message": f"company does not exist"}), 400
+
+    company = {
+        'company_id': query.company_id,
+        'company_name': query.company_name
+    }
+    return jsonify({"message": "company found", "result": company}), 200
+
+
 def update_company_by_id(company_id):
     post_data = request.form if request.form else request.get_json()
     query = db.session.query(Companies).filter(Companies.company_id == company_id).first()

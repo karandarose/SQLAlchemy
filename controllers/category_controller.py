@@ -33,3 +33,65 @@ def add_category():
 
     return jsonify({"message": "category created", "result": values}), 201
 
+def get_all_categories():
+    query = db.session.query(Categories).all()
+
+    print(query)
+
+    category_list = []
+
+    for category in query:
+        category_dict = {
+            'category_id' : category.category_id,
+            'category_name' : category.category_name
+        }
+        category_list.append(category_dict)
+
+        return jsonify({"message" : "companies found", "results" : category_list}), 200
+    
+def get_category_by_id(category_id):
+    query = db.session.query(Categories).filter(Categories.category_id == category_id).first()
+    if not query:
+        return jsonify({"message": f"category does not exist"}), 400
+    
+    categories_dict = {
+            'category_id' : query.category_id,
+            'category_name' : query.category_name
+        }
+    return jsonify({"message": "category found", "result": categories_dict}), 200
+
+def update_category_by_id(category_id):
+    post_data = request.form if request.form else request.get_json()
+    query = db.session.query(Categories).filter(Categories.category_id == category_id).first()
+    
+    query.category_id = post_data.get("category_id", query.category_id)
+    
+    try:
+        db.session.commit()
+    except:
+        db.session.rollback()
+        return jsonify({"message": "unable to update record"}), 400
+
+    updated_category_query = db.session.query(Categories).filter(Categories.category_id == category_id).first()
+
+    category = {
+        'category_id': updated_category_query.category_id,
+        'category_name': updated_category_query.category_name,
+    }
+
+    return jsonify({"message": "category updated", "results": category}), 200
+
+def delete_category_by_id(category_id):
+    category_query = db.session.query(Categories).filter(Categories.category_id == category_id).first()
+
+    if not category_query:
+        return jsonify({"message": f"category by id {category_id} does not exist"}), 400    
+
+    try:
+        db.session.delete(category_query)
+        db.session.commit()
+    except:
+        db.session.rollback()
+        return jsonify({"message": "unable to delete record"}), 400
+
+    return jsonify({"message": "category deleted"}), 200

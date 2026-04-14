@@ -3,7 +3,7 @@ from sqlalchemy.dialects.postgresql import UUID
 
 from db import db
 from models.product_category_xref import products_categories_association_table
-from models.company import Company
+from models.company import Companies
 
 class Products(db.Model):
     __tablename__ = "Products"
@@ -17,7 +17,7 @@ class Products(db.Model):
 
     company = db.relationship("Companies", foreign_keys='[Products.company_id]', back_populates='products')
     categories = db.relationship("Categories", secondary=products_categories_association_table, back_populates='products')
-    warranty = db.relationship("Warrenty", foreign_keys=['Warranties.product_id'], back_populates='product', uselist=False, cascade='all')
+    warranty = db.relationship('Warranties', cascade='all', back_populates='products', uselist=False)
 
     def __init__(self, product_name, description, price, company_id, active=True):
         self.product_name = product_name
