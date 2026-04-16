@@ -69,8 +69,8 @@ def update_warranty_by_id(warranty_id):
     post_data = request.form if request.form else request.get_json()
     query = db.session.query(Warranties).filter(Warranties.warranty_id == warranty_id).first()
     
-    query.warranty_id = post_data.get("warranty_id", query.warranty_id)
-    
+    query.warranty_months = post_data.get("warranty_months", query.warranty_months)
+    query.product_id = post_data.get("product_id", query.product_id)
     try:
         db.session.commit()
     except:

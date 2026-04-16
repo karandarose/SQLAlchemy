@@ -47,7 +47,7 @@ def get_all_categories():
         }
         category_list.append(category_dict)
 
-        return jsonify({"message" : "companies found", "results" : category_list}), 200
+        return jsonify({"message" : "category found", "results" : category_list}), 200
     
 def get_category_by_id(category_id):
     query = db.session.query(Categories).filter(Categories.category_id == category_id).first()
@@ -64,7 +64,7 @@ def update_category_by_id(category_id):
     post_data = request.form if request.form else request.get_json()
     query = db.session.query(Categories).filter(Categories.category_id == category_id).first()
     
-    query.category_id = post_data.get("category_id", query.category_id)
+    query.category_name = post_data.get("category_name", query.category_name)
     
     try:
         db.session.commit()
