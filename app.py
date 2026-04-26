@@ -5,8 +5,11 @@ import os
 from db import *
 import routes
 
-from models.company import Companies
-from models.warranty import Warranties
+from models.books import Books
+from models.spells import Spells
+from models.magical_schools import Magical_Schools
+from models.wizard import Wizards
+from models.wizard_specializations import WizardSpecializations
 
 flask_host = os.environ.get('FLASK_HOST')
 flask_port = os.environ.get('FLASK_PORT')
@@ -24,11 +27,11 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 init_db(app, db)
 
-app.register_blueprint(routes.company)
-app.register_blueprint(routes.product)
-app.register_blueprint(routes.warranty)
-app.register_blueprint(routes.category)
-app.register_blueprint(routes.product_category)
+app.register_blueprint(routes.book)
+app.register_blueprint(routes.magical_schools)
+app.register_blueprint(routes.spells)
+app.register_blueprint(routes.wizard)
+app.register_blueprint(routes.wizard_speciality)
 
 def create_tables():
     with app.app_context():
