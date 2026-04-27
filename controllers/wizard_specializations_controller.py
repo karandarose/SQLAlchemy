@@ -53,3 +53,4 @@ def create_wizard_speciality():
         }
 
     return jsonify({"message": "wizard added to speciality list", "result": wizard}), 201
+print()
